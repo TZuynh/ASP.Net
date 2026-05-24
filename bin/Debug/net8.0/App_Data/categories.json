@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "\u0110i\u1EC7n tho\u1EA1i",
+    "icon": "phone",
+    "description": "Smartphone ch\u00EDnh h\u00E3ng t\u1EEB Apple, Samsung, Xiaomi, OPPO.",
+    "displayOrder": 1,
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4547629Z",
+    "updatedAt": "2026-05-24T16:22:36.4548091Z"
+  },
+  {
+    "id": 2,
+    "name": "Laptop",
+    "icon": "laptop",
+    "description": "Laptop h\u1ECDc t\u1EADp, v\u0103n ph\u00F2ng, \u0111\u1ED3 h\u1ECDa v\u00E0 gaming.",
+    "displayOrder": 2,
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4681373Z",
+    "updatedAt": "2026-05-24T16:22:36.4681374Z"
+  },
+  {
+    "id": 3,
+    "name": "Tablet",
+    "icon": "tablet",
+    "description": "M\u00E1y t\u00EDnh b\u1EA3ng ph\u1EE5c v\u1EE5 h\u1ECDc t\u1EADp, l\u00E0m vi\u1EC7c v\u00E0 gi\u1EA3i tr\u00ED.",
+    "displayOrder": 3,
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4776707Z",
+    "updatedAt": "2026-05-24T16:22:36.4776707Z"
+  },
+  {
+    "id": 4,
+    "name": "\u00C2m thanh",
+    "icon": "headphones",
+    "description": "Tai nghe, loa bluetooth v\u00E0 ph\u1EE5 ki\u1EC7n \u00E2m thanh.",
+    "displayOrder": 4,
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4868236Z",
+    "updatedAt": "2026-05-24T16:22:36.4868237Z"
+  },
+  {
+    "id": 5,
+    "name": "\u0110\u1ED3ng h\u1ED3",
+    "icon": "watch",
+    "description": "Smartwatch theo d\u00F5i s\u1EE9c kh\u1ECFe v\u00E0 luy\u1EC7n t\u1EADp.",
+    "displayOrder": 5,
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4958397Z",
+    "updatedAt": "2026-05-24T16:22:36.4958397Z"
+  },
+  {
+    "id": 6,
+    "name": "PC, M\u00E0n h\u00ECnh",
+    "icon": "monitor",
+    "description": "M\u00E0n h\u00ECnh, m\u00E1y t\u00EDnh \u0111\u1EC3 b\u00E0n v\u00E0 thi\u1EBFt b\u1ECB PC.",
+    "displayOrder": 6,
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.5044773Z",
+    "updatedAt": "2026-05-24T16:22:36.5044774Z"
+  },
+  {
+    "id": 7,
+    "name": "Ph\u1EE5 ki\u1EC7n",
+    "icon": "plug",
+    "description": "S\u1EA1c, c\u00E1p, \u1ED1p l\u01B0ng, balo v\u00E0 ph\u1EE5 ki\u1EC7n c\u00F4ng ngh\u1EC7.",
+    "displayOrder": 7,
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.5132287Z",
+    "updatedAt": "2026-05-24T16:22:36.5132288Z"
+  }
+]

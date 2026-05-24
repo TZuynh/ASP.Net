@@ -1,0 +1,50 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var imageUrl = string.IsNullOrWhiteSpace(Model.ImageUrl)
+        ? "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+        : Model.ImageUrl;
+}
+
+<section class="container detail-layout">
+    <div class="detail-media">
+        @if (Model.DiscountPercent > 0)
+        {
+            <span class="product-card__badge">Giảm @Model.DiscountPercent%</span>
+        }
+        <img src="@imageUrl" alt="@Model.Name" />
+    </div>
+    <div class="detail-summary">
+        <a class="breadcrumb-link" asp-controller="Products" asp-action="Index" asp-route-category="@Model.Category">@Model.Category</a>
+        <h1>@Model.Name</h1>
+        <div class="detail-price">
+            <strong>@Model.Price.ToString("N0")đ</strong>
+            @if (Model.OldPrice is not null)
+            {
+                <span>@Model.OldPrice.Value.ToString("N0")đ</span>
+            }
+        </div>
+        <ul class="detail-benefits">
+            <li>Hàng chính hãng, bảo hành 12 tháng</li>
+            <li>Giao nhanh nội thành trong ngày</li>
+            <li>Hỗ trợ xuất hóa đơn VAT</li>
+        </ul>
+        <p>@Model.Description</p>
+        <div class="detail-meta">
+            <span>Thương hiệu: <strong>@Model.Brand</strong></span>
+            <span>Tồn kho: <strong>@Model.Stock</strong></span>
+        </div>
+        <form asp-controller="Cart" asp-action="Add" method="post" class="buy-box">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <label>
+                Số lượng
+                <input type="number" name="quantity" min="1" max="@Math.Max(Model.Stock, 1)" value="1" />
+            </label>
+            <button class="btn btn--buy" type="submit" @(Model.Stock <= 0 ? "disabled" : null)>Thêm vào giỏ</button>
+        </form>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn--outline" asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@Model.Id">Sửa sản phẩm</a>
+        }
+    </div>
+</section>

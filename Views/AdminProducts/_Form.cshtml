@@ -1,0 +1,70 @@
+@model ProductEditViewModel
+
+<input asp-for="Id" type="hidden" />
+<div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+<div class="form-grid">
+    <label>
+        Tên sản phẩm
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </label>
+    <label>
+        Danh mục
+        <input asp-for="Category" list="category-options" />
+        <span asp-validation-for="Category"></span>
+    </label>
+    <label>
+        Thương hiệu
+        <input asp-for="Brand" />
+        <span asp-validation-for="Brand"></span>
+    </label>
+    <label>
+        Giá bán
+        <input asp-for="Price" type="number" min="0" step="1000" />
+        <span asp-validation-for="Price"></span>
+    </label>
+    <label>
+        Giá cũ
+        <input asp-for="OldPrice" type="number" min="0" step="1000" />
+        <span asp-validation-for="OldPrice"></span>
+    </label>
+    <label>
+        Tồn kho
+        <input asp-for="Stock" type="number" min="0" />
+        <span asp-validation-for="Stock"></span>
+    </label>
+</div>
+
+<label>
+    URL hình ảnh
+    <input asp-for="ImageUrl" placeholder="https://..." />
+    <span asp-validation-for="ImageUrl"></span>
+</label>
+
+<label>
+    Mô tả
+    <textarea asp-for="Description" rows="5"></textarea>
+    <span asp-validation-for="Description"></span>
+</label>
+
+<div class="check-grid">
+    <label class="check-line">
+        <input asp-for="IsFeatured" />
+        <span>Hiển thị nổi bật</span>
+    </label>
+    <label class="check-line">
+        <input asp-for="IsHotDeal" />
+        <span>Deal hot</span>
+    </label>
+</div>
+
+<datalist id="category-options">
+    <option value="Điện thoại"></option>
+    <option value="Laptop"></option>
+    <option value="Tablet"></option>
+    <option value="Âm thanh"></option>
+    <option value="Đồng hồ"></option>
+    <option value="PC, Màn hình"></option>
+    <option value="Phụ kiện"></option>
+</datalist>

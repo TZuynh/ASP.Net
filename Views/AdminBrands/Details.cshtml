@@ -1,0 +1,31 @@
+@model Brand
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chi tiết hãng";
+    ViewData["ActiveNav"] = "Brands";
+}
+
+<section class="admin-page-head admin-form-page">
+    <div>
+        <span class="admin-kicker">Thương hiệu</span>
+        <h1>@Model.Name</h1>
+        <p>Xem thông tin chi tiết của hãng.</p>
+    </div>
+    <div class="admin-actions">
+        <a class="admin-btn admin-btn--warning" asp-controller="AdminBrands" asp-action="Edit" asp-route-id="@Model.Id">Sửa</a>
+        <a class="admin-btn admin-btn--ghost" asp-controller="AdminBrands" asp-action="Index">Quay lại</a>
+    </div>
+</section>
+
+<section class="admin-card admin-form-page">
+    <div class="admin-card__head">
+        <h2>Thông tin thương hiệu</h2>
+    </div>
+    <div class="admin-card__body admin-info-list">
+        <div><span>ID</span><strong>@Model.Id</strong></div>
+        <div><span>Tên hãng</span><strong>@Model.Name</strong></div>
+        <div><span>Quốc gia</span><strong>@Model.Country</strong></div>
+        <div><span>Trạng thái</span><strong>@(Model.IsActive ? "Đang hoạt động" : "Đang tắt")</strong></div>
+        <div><span>Mô tả</span><strong>@Model.Description</strong></div>
+    </div>
+</section>

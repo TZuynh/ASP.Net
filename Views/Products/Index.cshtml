@@ -1,0 +1,76 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+
+<section class="container catalog-layout">
+    <aside class="filter-panel">
+        <h1>Sản phẩm</h1>
+        <form asp-controller="Products" asp-action="Index" method="get">
+            <label>
+                Tìm kiếm
+                <input type="search" name="q" value="@Model.Query" placeholder="Tên sản phẩm, hãng..." />
+            </label>
+            <label>
+                Danh mục
+                <select name="category">
+                    <option value="">Tất cả</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category" selected="@(category == Model.Category)">@category</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Thương hiệu
+                <select name="brand">
+                    <option value="">Tất cả</option>
+                    @foreach (var brand in Model.Brands)
+                    {
+                        <option value="@brand" selected="@(brand == Model.Brand)">@brand</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Sắp xếp
+                <select name="sort">
+                    <option value="" selected="@(string.IsNullOrWhiteSpace(Model.Sort))">Nổi bật</option>
+                    <option value="price-asc" selected="@(Model.Sort == "price-asc")">Giá thấp đến cao</option>
+                    <option value="price-desc" selected="@(Model.Sort == "price-desc")">Giá cao đến thấp</option>
+                    <option value="newest" selected="@(Model.Sort == "newest")">Mới nhất</option>
+                </select>
+            </label>
+            <button class="btn" type="submit">Lọc sản phẩm</button>
+        </form>
+    </aside>
+
+    <section class="catalog-results">
+        <div class="section-heading">
+            <div>
+                <h2>@Model.Products.Count sản phẩm phù hợp</h2>
+                <p>Giá bán và tồn kho lấy từ dữ liệu quản trị.</p>
+            </div>
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="btn btn--outline" asp-controller="AdminProducts" asp-action="Create">Thêm sản phẩm</a>
+            }
+        </div>
+
+        @if (Model.Products.Count == 0)
+        {
+            <div class="empty-state">
+                <h3>Không tìm thấy sản phẩm</h3>
+                <p>Thử đổi từ khóa hoặc bỏ bớt bộ lọc.</p>
+            </div>
+        }
+        else
+        {
+            <div class="product-grid">
+                @foreach (var product in Model.Products)
+                {
+                    <partial name="_ProductCard" model="product" />
+                }
+            </div>
+        }
+    </section>
+</section>

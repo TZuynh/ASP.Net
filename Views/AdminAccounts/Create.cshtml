@@ -1,0 +1,20 @@
+@model UserEditViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm tài khoản";
+    ViewData["ActiveNav"] = "Accounts";
+}
+
+<section class="admin-page-head admin-form-page">
+    <div>
+        <span class="admin-kicker">Người dùng</span>
+        <h1>Thêm tài khoản</h1>
+        <p>Tạo tài khoản khách hàng hoặc quản trị viên mới.</p>
+    </div>
+    <a class="admin-btn admin-btn--ghost" asp-controller="AdminAccounts" asp-action="Index">Quay lại</a>
+</section>
+
+<form asp-controller="AdminAccounts" asp-action="Create" method="post" class="admin-form admin-card admin-form-page">
+    <partial name="_Form" model="Model" />
+    <button class="admin-btn" type="submit">Lưu tài khoản</button>
+</form>

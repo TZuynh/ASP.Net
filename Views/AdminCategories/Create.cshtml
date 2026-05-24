@@ -1,0 +1,20 @@
+@model Category
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm danh mục";
+    ViewData["ActiveNav"] = "Categories";
+}
+
+<section class="admin-page-head admin-form-page">
+    <div>
+        <span class="admin-kicker">Catalog</span>
+        <h1>Thêm danh mục</h1>
+        <p>Tạo nhóm sản phẩm mới cho website.</p>
+    </div>
+    <a class="admin-btn admin-btn--ghost" asp-controller="AdminCategories" asp-action="Index">Quay lại</a>
+</section>
+
+<form asp-controller="AdminCategories" asp-action="Create" method="post" class="admin-form admin-card admin-form-page">
+    <partial name="_Form" model="Model" />
+    <button class="admin-btn" type="submit">Lưu danh mục</button>
+</form>

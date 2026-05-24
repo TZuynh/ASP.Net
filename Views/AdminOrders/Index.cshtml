@@ -1,0 +1,120 @@
+@model AdminOrdersViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý đơn hàng";
+    ViewData["ActiveNav"] = "Orders";
+}
+
+<section class="admin-page-head">
+    <div>
+        <span class="admin-kicker">Bán hàng</span>
+        <h1>Quản lý đơn hàng</h1>
+        <p>Theo dõi đơn hàng, trạng thái giao hàng, thanh toán và doanh thu đã bán.</p>
+    </div>
+    <a class="admin-btn admin-btn--ghost" asp-controller="Admin" asp-action="Index">Dashboard</a>
+</section>
+
+<section class="admin-stats-grid">
+    <article class="admin-stat-card">
+        <span>Tổng đơn</span>
+        <strong>@Model.TotalOrders</strong>
+        <small>Tất cả đơn hàng</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Đang chờ</span>
+        <strong>@Model.PendingOrders</strong>
+        <small>Cần xử lý</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Đang giao</span>
+        <strong>@Model.ShippingOrders</strong>
+        <small>Đang vận chuyển</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Doanh thu</span>
+        <strong>@Model.Revenue.ToString("N0")đ</strong>
+        <small>Đơn đã thanh toán</small>
+    </article>
+</section>
+
+<form class="admin-toolbar" asp-controller="AdminOrders" asp-action="Index" method="get">
+    <input type="search" name="q" value="@Model.Query" placeholder="Tìm mã đơn, khách hàng hoặc số điện thoại" />
+    <select name="status">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Pending" selected="@(Model.Status == "Pending")">Chờ xử lý</option>
+        <option value="Confirmed" selected="@(Model.Status == "Confirmed")">Đã xác nhận</option>
+        <option value="Shipping" selected="@(Model.Status == "Shipping")">Đang giao</option>
+        <option value="Completed" selected="@(Model.Status == "Completed")">Hoàn tất</option>
+        <option value="Cancelled" selected="@(Model.Status == "Cancelled")">Đã hủy</option>
+    </select>
+    <select name="paymentStatus">
+        <option value="">Tất cả thanh toán</option>
+        <option value="Paid" selected="@(Model.PaymentStatus == "Paid")">Đã thanh toán</option>
+        <option value="Unpaid" selected="@(Model.PaymentStatus == "Unpaid")">Chưa thanh toán</option>
+    </select>
+    <button class="admin-btn admin-btn--dark" type="submit">Lọc đơn</button>
+</form>
+
+<section class="admin-card">
+    <div class="admin-card__head">
+        <h2>Danh sách đơn hàng</h2>
+        <span class="admin-muted">@Model.Orders.Count đơn</span>
+    </div>
+    <div class="admin-table-wrap admin-table-wrap--flat">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thanh toán</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.Orders)
+                {
+                    <tr>
+                        <td><strong>@order.Code</strong></td>
+                        <td>
+                            <strong>@order.CustomerName</strong>
+                            <div class="admin-muted">@order.Phone</div>
+                        </td>
+                        <td>@order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><strong>@order.Total.ToString("N0")đ</strong></td>
+                        <td><span class="admin-badge">@StatusText(order.Status)</span></td>
+                        <td>
+                            <span class="admin-badge @(order.PaymentStatus == "Paid" ? "admin-badge--stock" : "admin-badge--low")">
+                                @(order.PaymentStatus == "Paid" ? "Đã thanh toán" : "Chưa thanh toán")
+                            </span>
+                        </td>
+                        <td class="admin-actions">
+                            <a class="admin-btn admin-btn--info" asp-controller="AdminOrders" asp-action="Details" asp-route-id="@order.Id">Xem</a>
+                            <a class="admin-btn admin-btn--warning" asp-controller="AdminOrders" asp-action="Edit" asp-route-id="@order.Id">Sửa</a>
+                            <form asp-controller="AdminOrders" asp-action="Delete" asp-route-id="@order.Id" method="post" data-confirm="Xóa đơn hàng này?">
+                                <button class="admin-btn admin-btn--danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@functions {
+    private static string StatusText(string status)
+    {
+        return status switch
+        {
+            "Pending" => "Chờ xử lý",
+            "Confirmed" => "Đã xác nhận",
+            "Shipping" => "Đang giao",
+            "Completed" => "Hoàn tất",
+            "Cancelled" => "Đã hủy",
+            _ => status
+        };
+    }
+}

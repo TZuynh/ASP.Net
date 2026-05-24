@@ -1,0 +1,130 @@
+@model AdminProductsViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý sản phẩm";
+    ViewData["ActiveNav"] = "Products";
+}
+
+<section class="admin-page-head">
+    <div>
+        <span class="admin-kicker">Kho sản phẩm</span>
+        <h1>Quản lý sản phẩm</h1>
+        <p>Thêm, sửa, xóa, lọc tồn kho và kiểm soát sản phẩm đang bán trên website.</p>
+    </div>
+    <a class="admin-btn" asp-controller="AdminProducts" asp-action="Create">Thêm sản phẩm</a>
+</section>
+
+<section class="admin-stats-grid">
+    <article class="admin-stat-card">
+        <span>Tổng sản phẩm</span>
+        <strong>@Model.TotalProducts</strong>
+        <small>@Model.FilteredCount kết quả đang hiển thị</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Tổng tồn kho</span>
+        <strong>@Model.TotalStock</strong>
+        <small>Số lượng có thể bán</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Sắp hết hàng</span>
+        <strong>@Model.LowStockCount</strong>
+        <small>Tồn kho từ 1 đến 10</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Deal hot</span>
+        <strong>@Model.HotDealCount</strong>
+        <small>Sản phẩm đang khuyến mãi</small>
+    </article>
+</section>
+
+<form class="admin-toolbar" asp-controller="AdminProducts" asp-action="Index" method="get">
+    <input type="search" name="q" value="@Model.Query" placeholder="Tìm tên sản phẩm, thương hiệu, danh mục" />
+    <select name="category">
+        <option value="">Tất cả danh mục</option>
+        @foreach (var category in Model.Categories)
+        {
+            <option value="@category" selected="@(category == Model.Category)">@category</option>
+        }
+    </select>
+    <select name="stock">
+        <option value="">Tất cả trạng thái</option>
+        <option value="low" selected="@(Model.StockFilter == "low")">Sắp hết hàng</option>
+        <option value="out" selected="@(Model.StockFilter == "out")">Hết hàng</option>
+        <option value="hot" selected="@(Model.StockFilter == "hot")">Deal hot</option>
+        <option value="featured" selected="@(Model.StockFilter == "featured")">Nổi bật</option>
+    </select>
+    <button class="admin-btn admin-btn--dark" type="submit">Lọc dữ liệu</button>
+</form>
+
+<section class="admin-card">
+    <div class="admin-card__head">
+        <h2>Danh sách sản phẩm</h2>
+        <a class="admin-btn admin-btn--ghost" asp-controller="AdminProducts" asp-action="Index">Xóa bộ lọc</a>
+    </div>
+    <div class="admin-table-wrap admin-table-wrap--flat">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá bán</th>
+                    <th>Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model.Products)
+                {
+                    <tr>
+                        <td>
+                            <div class="admin-product-cell">
+                                <img src="@(string.IsNullOrWhiteSpace(product.ImageUrl) ? "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=200&q=80" : product.ImageUrl)" alt="@product.Name" />
+                                <div>
+                                    <strong>@product.Name</strong>
+                                    <span>@product.Brand</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@product.Category</td>
+                        <td>
+                            <strong>@product.Price.ToString("N0")đ</strong>
+                            @if (product.OldPrice is not null)
+                            {
+                                <div class="admin-muted">@product.OldPrice.Value.ToString("N0")đ</div>
+                            }
+                        </td>
+                        <td>
+                            <span class="admin-badge @(product.Stock <= 10 ? "admin-badge--low" : "admin-badge--stock")">@product.Stock</span>
+                        </td>
+                        <td>
+                            @if (product.IsFeatured)
+                            {
+                                <span class="admin-badge">Nổi bật</span>
+                            }
+                            @if (product.IsHotDeal)
+                            {
+                                <span class="admin-badge admin-badge--hot">Deal</span>
+                            }
+                            @if (!product.IsFeatured && !product.IsHotDeal)
+                            {
+                                <span class="admin-muted">Đang bán</span>
+                            }
+                        </td>
+                        <td class="admin-actions">
+                            <a class="admin-btn admin-btn--info" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">Xem</a>
+                            <a class="admin-btn admin-btn--warning" asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@product.Id">Sửa</a>
+                            <form asp-controller="AdminProducts" asp-action="Delete" asp-route-id="@product.Id" method="post" data-confirm="Xóa sản phẩm này?">
+                                <button class="admin-btn admin-btn--danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (Model.Products.Count == 0)
+        {
+            <div class="admin-empty">Không có sản phẩm phù hợp với bộ lọc hiện tại.</div>
+        }
+    </div>
+</section>

@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "Hash": "49kmGSp+bZ9YmEZL3WLG/YIb9rXET/ZKX9s5iGO42K8=",
+  "Source": "PhoneStoreMvc",
+  "BasePath": "_content/PhoneStoreMvc",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "PhoneStoreMvc\\wwwroot",
+      "Source": "PhoneStoreMvc",
+      "ContentRoot": "C:\\Users\\MSIs\\Desktop\\laravel-auth-template\\asp.net\\wwwroot\\",
+      "BasePath": "_content/PhoneStoreMvc",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\MSIs\\Desktop\\laravel-auth-template\\asp.net\\wwwroot\\css\\admin.css",
+      "SourceId": "PhoneStoreMvc",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\MSIs\\Desktop\\laravel-auth-template\\asp.net\\wwwroot\\",
+      "BasePath": "_content/PhoneStoreMvc",
+      "RelativePath": "css/admin.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\admin.css"
+    },
+    {
+      "Identity": "C:\\Users\\MSIs\\Desktop\\laravel-auth-template\\asp.net\\wwwroot\\css\\site.css",
+      "SourceId": "PhoneStoreMvc",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\MSIs\\Desktop\\laravel-auth-template\\asp.net\\wwwroot\\",
+      "BasePath": "_content/PhoneStoreMvc",
+      "RelativePath": "css/site.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    },
+    {
+      "Identity": "C:\\Users\\MSIs\\Desktop\\laravel-auth-template\\asp.net\\wwwroot\\js\\site.js",
+      "SourceId": "PhoneStoreMvc",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\MSIs\\Desktop\\laravel-auth-template\\asp.net\\wwwroot\\",
+      "BasePath": "_content/PhoneStoreMvc",
+      "RelativePath": "js/site.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\site.js"
+    }
+  ]
+}

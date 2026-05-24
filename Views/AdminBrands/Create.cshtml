@@ -1,0 +1,20 @@
+@model Brand
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm hãng";
+    ViewData["ActiveNav"] = "Brands";
+}
+
+<section class="admin-page-head admin-form-page">
+    <div>
+        <span class="admin-kicker">Thương hiệu</span>
+        <h1>Thêm hãng</h1>
+        <p>Tạo hãng mới để dùng trong dữ liệu sản phẩm.</p>
+    </div>
+    <a class="admin-btn admin-btn--ghost" asp-controller="AdminBrands" asp-action="Index">Quay lại</a>
+</section>
+
+<form asp-controller="AdminBrands" asp-action="Create" method="post" class="admin-form admin-card admin-form-page">
+    <partial name="_Form" model="Model" />
+    <button class="admin-btn" type="submit">Lưu hãng</button>
+</form>

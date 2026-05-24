@@ -1,0 +1,89 @@
+@model AdminAccountsViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý tài khoản";
+    ViewData["ActiveNav"] = "Accounts";
+}
+
+<section class="admin-page-head">
+    <div>
+        <span class="admin-kicker">Người dùng</span>
+        <h1>Quản lý tài khoản</h1>
+        <p>Quản lý tài khoản khách hàng và tài khoản quản trị.</p>
+    </div>
+    <a class="admin-btn" asp-controller="AdminAccounts" asp-action="Create">Thêm tài khoản</a>
+</section>
+
+<section class="admin-stats-grid">
+    <article class="admin-stat-card">
+        <span>Tổng tài khoản</span>
+        <strong>@Model.TotalUsers</strong>
+        <small>Tất cả người dùng</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Quản trị</span>
+        <strong>@Model.AdminCount</strong>
+        <small>Có quyền truy cập admin</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Khách hàng</span>
+        <strong>@Model.CustomerCount</strong>
+        <small>Tài khoản mua hàng</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Đang lọc</span>
+        <strong>@Model.Users.Count</strong>
+        <small>Kết quả hiện tại</small>
+    </article>
+</section>
+
+<form class="admin-toolbar" asp-controller="AdminAccounts" asp-action="Index" method="get">
+    <input type="search" name="q" value="@Model.Query" placeholder="Tìm họ tên hoặc email" />
+    <select name="role">
+        <option value="">Tất cả quyền</option>
+        <option value="Admin" selected="@(Model.Role == "Admin")">Admin</option>
+        <option value="Customer" selected="@(Model.Role == "Customer")">Customer</option>
+    </select>
+    <button class="admin-btn admin-btn--dark" type="submit">Lọc</button>
+    <a class="admin-btn admin-btn--ghost" asp-controller="AdminAccounts" asp-action="Index">Xóa lọc</a>
+</form>
+
+<section class="admin-card">
+    <div class="admin-card__head">
+        <h2>Danh sách tài khoản</h2>
+        <span class="admin-muted">@Model.Users.Count tài khoản</span>
+    </div>
+    <div class="admin-table-wrap admin-table-wrap--flat">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Quyền</th>
+                    <th>Ngày tạo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td><strong>@user.FullName</strong></td>
+                        <td>@user.Email</td>
+                        <td>
+                            <span class="admin-badge @(user.Role == "Admin" ? "admin-badge--hot" : "admin-badge--stock")">@user.Role</span>
+                        </td>
+                        <td>@user.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="admin-actions">
+                            <a class="admin-btn admin-btn--info" asp-controller="AdminAccounts" asp-action="Details" asp-route-id="@user.Id">Xem</a>
+                            <a class="admin-btn admin-btn--warning" asp-controller="AdminAccounts" asp-action="Edit" asp-route-id="@user.Id">Sửa</a>
+                            <form asp-controller="AdminAccounts" asp-action="Delete" asp-route-id="@user.Id" method="post" data-confirm="Xóa tài khoản này?">
+                                <button class="admin-btn admin-btn--danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

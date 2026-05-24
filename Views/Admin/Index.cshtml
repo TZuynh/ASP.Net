@@ -1,0 +1,145 @@
+@model AdminDashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+    ViewData["ActiveNav"] = "Dashboard";
+}
+
+<section class="admin-page-head">
+    <div>
+        <span class="admin-kicker">Tổng quan hệ thống</span>
+        <h1>Dashboard quản trị</h1>
+        <p>Theo dõi doanh thu, số lượng bán được, đơn hàng, tồn kho và nhóm hàng đang hoạt động.</p>
+    </div>
+    <a class="admin-btn" asp-controller="AdminOrders" asp-action="Index">Xem đơn hàng</a>
+</section>
+
+<section class="admin-stats-grid">
+    <article class="admin-stat-card">
+        <span>Doanh thu đã thanh toán</span>
+        <strong>@Model.TotalRevenue.ToString("N0")đ</strong>
+        <small>@Model.PaidOrders đơn đã thanh toán</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Sản phẩm bán được</span>
+        <strong>@Model.UnitsSold</strong>
+        <small>Tổng số lượng trong đơn đã thanh toán</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Tổng đơn hàng</span>
+        <strong>@Model.TotalOrders</strong>
+        <small>@Model.PendingOrders đơn đang chờ xử lý</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Giá trị kho</span>
+        <strong>@Model.InventoryValue.ToString("N0")đ</strong>
+        <small>@Model.TotalStock sản phẩm còn trong kho</small>
+    </article>
+</section>
+
+<section class="admin-stats-grid">
+    <article class="admin-stat-card">
+        <span>Tổng sản phẩm</span>
+        <strong>@Model.TotalProducts</strong>
+        <small>@Model.FeaturedCount sản phẩm nổi bật</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Deal hot</span>
+        <strong>@Model.HotDealCount</strong>
+        <small>Sản phẩm đang gắn nhãn khuyến mãi</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Đơn đang xử lý</span>
+        <strong>@Model.PendingOrders</strong>
+        <small>Cần xác nhận hoặc chuyển trạng thái</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Tồn kho thấp</span>
+        <strong>@Model.LowStockProducts.Count</strong>
+        <small>Cần nhập thêm hàng</small>
+    </article>
+</section>
+
+<section class="admin-dashboard-grid">
+    <article class="admin-card">
+        <div class="admin-card__head">
+            <h2>Sản phẩm bán chạy</h2>
+            <a class="admin-btn admin-btn--ghost" asp-controller="AdminOrders" asp-action="Index">Doanh số</a>
+        </div>
+        <div class="admin-card__body">
+            <div class="category-meter">
+                @foreach (var item in Model.TopProducts)
+                {
+                    <div class="category-meter__row">
+                        <div class="category-meter__meta">
+                            <span>@item.ProductName</span>
+                            <span>@item.Quantity đã bán</span>
+                        </div>
+                        <div class="admin-muted">@item.Revenue.ToString("N0")đ doanh thu</div>
+                    </div>
+                }
+                @if (Model.TopProducts.Count == 0)
+                {
+                    <div class="admin-empty">Chưa có dữ liệu bán hàng.</div>
+                }
+            </div>
+        </div>
+    </article>
+
+    <article class="admin-card">
+        <div class="admin-card__head">
+            <h2>Cảnh báo tồn kho</h2>
+            <a class="admin-btn admin-btn--ghost" asp-controller="AdminProducts" asp-action="Index" asp-route-stock="low">Xem</a>
+        </div>
+        <div class="admin-card__body admin-list">
+            @foreach (var product in Model.LowStockProducts)
+            {
+                <a class="admin-list-item" asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@product.Id">
+                    <span>@product.Name</span>
+                    <strong>@product.Stock còn lại</strong>
+                </a>
+            }
+        </div>
+    </article>
+</section>
+
+<section class="admin-dashboard-grid admin-recent-card">
+    <article class="admin-card">
+        <div class="admin-card__head">
+            <h2>Cơ cấu danh mục</h2>
+            <a class="admin-btn admin-btn--ghost" asp-controller="AdminCategories" asp-action="Index">Danh mục</a>
+        </div>
+        <div class="admin-card__body">
+            <div class="category-meter">
+                @foreach (var item in Model.CategorySummaries)
+                {
+                    <div class="category-meter__row">
+                        <div class="category-meter__meta">
+                            <span>@item.Category</span>
+                            <span>@item.Count sản phẩm</span>
+                        </div>
+                        <div class="category-meter__track">
+                            <div class="category-meter__bar" style="width:@item.Percent%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </article>
+
+    <article class="admin-card">
+        <div class="admin-card__head">
+            <h2>Đơn hàng gần đây</h2>
+            <a class="admin-btn admin-btn--ghost" asp-controller="AdminOrders" asp-action="Index">Tất cả</a>
+        </div>
+        <div class="admin-card__body admin-list">
+            @foreach (var order in Model.RecentOrders)
+            {
+                <a class="admin-list-item" asp-controller="AdminOrders" asp-action="Details" asp-route-id="@order.Id">
+                    <span>@order.Code - @order.CustomerName</span>
+                    <strong>@order.Total.ToString("N0")đ</strong>
+                </a>
+            }
+        </div>
+    </article>
+</section>

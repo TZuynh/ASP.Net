@@ -1,0 +1,31 @@
+@model User
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chi tiết tài khoản";
+    ViewData["ActiveNav"] = "Accounts";
+}
+
+<section class="admin-page-head admin-form-page">
+    <div>
+        <span class="admin-kicker">Người dùng</span>
+        <h1>@Model.FullName</h1>
+        <p>Xem thông tin tài khoản trong hệ thống.</p>
+    </div>
+    <div class="admin-actions">
+        <a class="admin-btn admin-btn--warning" asp-controller="AdminAccounts" asp-action="Edit" asp-route-id="@Model.Id">Sửa</a>
+        <a class="admin-btn admin-btn--ghost" asp-controller="AdminAccounts" asp-action="Index">Quay lại</a>
+    </div>
+</section>
+
+<section class="admin-card admin-form-page">
+    <div class="admin-card__head">
+        <h2>Thông tin tài khoản</h2>
+    </div>
+    <div class="admin-card__body admin-info-list">
+        <div><span>ID</span><strong>@Model.Id</strong></div>
+        <div><span>Họ tên</span><strong>@Model.FullName</strong></div>
+        <div><span>Email</span><strong>@Model.Email</strong></div>
+        <div><span>Quyền</span><strong>@Model.Role</strong></div>
+        <div><span>Ngày tạo</span><strong>@Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</strong></div>
+    </div>
+</section>

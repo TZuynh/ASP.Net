@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "code": "DH20260524001",
+    "customerName": "Nguy\u1EC5n Minh Anh",
+    "customerEmail": "minhanh@example.com",
+    "phone": "0901000001",
+    "address": "Qu\u1EADn 1, TP. H\u1ED3 Ch\u00ED Minh",
+    "status": "Completed",
+    "paymentStatus": "Paid",
+    "createdAt": "2026-05-18T16:22:36.5315251Z",
+    "paidAt": "2026-05-18T17:22:36.5315653Z",
+    "items": [
+      {
+        "productId": 1,
+        "productName": "iPhone 16 Pro Max 256GB",
+        "quantity": 1,
+        "unitPrice": 30990000,
+        "lineTotal": 30990000
+      },
+      {
+        "productId": 8,
+        "productName": "Tai nghe Sony WH-1000XM5",
+        "quantity": 1,
+        "unitPrice": 7190000,
+        "lineTotal": 7190000
+      }
+    ],
+    "total": 38180000,
+    "totalQuantity": 2
+  },
+  {
+    "id": 2,
+    "code": "DH20260524002",
+    "customerName": "Tr\u1EA7n Qu\u1ED1c B\u1EA3o",
+    "customerEmail": "quocbao@example.com",
+    "phone": "0901000002",
+    "address": "Qu\u1EADn C\u1EA7u Gi\u1EA5y, H\u00E0 N\u1ED9i",
+    "status": "Shipping",
+    "paymentStatus": "Paid",
+    "createdAt": "2026-05-21T16:22:36.5318706Z",
+    "paidAt": "2026-05-21T18:22:36.5318708Z",
+    "items": [
+      {
+        "productId": 2,
+        "productName": "Samsung Galaxy S25 Ultra 12GB 256GB",
+        "quantity": 2,
+        "unitPrice": 26990000,
+        "lineTotal": 53980000
+      }
+    ],
+    "total": 53980000,
+    "totalQuantity": 2
+  },
+  {
+    "id": 3,
+    "code": "DH20260524003",
+    "customerName": "L\u00EA Ho\u00E0ng Nam",
+    "customerEmail": "hoangnam@example.com",
+    "phone": "0901000003",
+    "address": "Qu\u1EADn H\u1EA3i Ch\u00E2u, \u0110\u00E0 N\u1EB5ng",
+    "status": "Pending",
+    "paymentStatus": "Unpaid",
+    "createdAt": "2026-05-23T16:22:36.5318717Z",
+    "paidAt": null,
+    "items": [
+      {
+        "productId": 5,
+        "productName": "MacBook Air M3 13 inch 16GB 512GB",
+        "quantity": 1,
+        "unitPrice": 28990000,
+        "lineTotal": 28990000
+      }
+    ],
+    "total": 28990000,
+    "totalQuantity": 1
+  }
+]

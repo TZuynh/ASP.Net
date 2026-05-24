@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Apple",
+    "country": "M\u1EF9",
+    "logoUrl": "",
+    "description": "iPhone, iPad, MacBook v\u00E0 ph\u1EE5 ki\u1EC7n h\u1EC7 sinh th\u00E1i Apple.",
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.3883454Z",
+    "updatedAt": "2026-05-24T16:22:36.3883811Z"
+  },
+  {
+    "id": 2,
+    "name": "Samsung",
+    "country": "H\u00E0n Qu\u1ED1c",
+    "logoUrl": "",
+    "description": "\u0110i\u1EC7n tho\u1EA1i, tablet, \u0111\u1ED3ng h\u1ED3 v\u00E0 thi\u1EBFt b\u1ECB gia d\u1EE5ng th\u00F4ng minh.",
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4056713Z",
+    "updatedAt": "2026-05-24T16:22:36.4056715Z"
+  },
+  {
+    "id": 3,
+    "name": "Xiaomi",
+    "country": "Trung Qu\u1ED1c",
+    "logoUrl": "",
+    "description": "Smartphone c\u1EA5u h\u00ECnh cao, ph\u1EE5 ki\u1EC7n v\u00E0 thi\u1EBFt b\u1ECB th\u00F4ng minh.",
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4150745Z",
+    "updatedAt": "2026-05-24T16:22:36.4150746Z"
+  },
+  {
+    "id": 4,
+    "name": "OPPO",
+    "country": "Trung Qu\u1ED1c",
+    "logoUrl": "",
+    "description": "\u0110i\u1EC7n tho\u1EA1i thi\u1EBFt k\u1EBF tr\u1EBB, camera ch\u00E2n dung v\u00E0 s\u1EA1c nhanh.",
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4240334Z",
+    "updatedAt": "2026-05-24T16:22:36.4240336Z"
+  },
+  {
+    "id": 5,
+    "name": "ASUS",
+    "country": "\u0110\u00E0i Loan",
+    "logoUrl": "",
+    "description": "Laptop v\u0103n ph\u00F2ng, gaming v\u00E0 linh ki\u1EC7n m\u00E1y t\u00EDnh.",
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4328173Z",
+    "updatedAt": "2026-05-24T16:22:36.4328175Z"
+  },
+  {
+    "id": 6,
+    "name": "Sony",
+    "country": "Nh\u1EADt B\u1EA3n",
+    "logoUrl": "",
+    "description": "Thi\u1EBFt b\u1ECB \u00E2m thanh, tai nghe ch\u1ED1ng \u1ED3n v\u00E0 camera.",
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4428825Z",
+    "updatedAt": "2026-05-24T16:22:36.4428826Z"
+  },
+  {
+    "id": 7,
+    "name": "LG",
+    "country": "H\u00E0n Qu\u1ED1c",
+    "logoUrl": "",
+    "description": "M\u00E0n h\u00ECnh m\u00E1y t\u00EDnh, TV v\u00E0 thi\u1EBFt b\u1ECB hi\u1EC3n th\u1ECB.",
+    "isActive": true,
+    "createdAt": "2026-05-24T16:22:36.4513198Z",
+    "updatedAt": "2026-05-24T16:22:36.4513199Z"
+  }
+]

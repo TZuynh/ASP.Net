@@ -1,0 +1,65 @@
+@model IReadOnlyList<Category>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý danh mục";
+    ViewData["ActiveNav"] = "Categories";
+    var query = ViewData["Query"] as string;
+}
+
+<section class="admin-page-head">
+    <div>
+        <span class="admin-kicker">Catalog</span>
+        <h1>Quản lý danh mục</h1>
+        <p>Sắp xếp và quản lý nhóm sản phẩm trên website.</p>
+    </div>
+    <a class="admin-btn" asp-controller="AdminCategories" asp-action="Create">Thêm danh mục</a>
+</section>
+
+<form class="admin-toolbar admin-toolbar--simple" asp-controller="AdminCategories" asp-action="Index" method="get">
+    <input type="search" name="q" value="@query" placeholder="Tìm tên danh mục" />
+    <button class="admin-btn admin-btn--dark" type="submit">Tìm kiếm</button>
+</form>
+
+<section class="admin-card">
+    <div class="admin-card__head">
+        <h2>Danh sách danh mục</h2>
+        <span class="admin-muted">@Model.Count danh mục</span>
+    </div>
+    <div class="admin-table-wrap admin-table-wrap--flat">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Thứ tự</th>
+                    <th>Danh mục</th>
+                    <th>Icon</th>
+                    <th>Trạng thái</th>
+                    <th>Mô tả</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td><strong>@category.DisplayOrder</strong></td>
+                        <td><strong>@category.Name</strong></td>
+                        <td>@category.Icon</td>
+                        <td>
+                            <span class="admin-badge @(category.IsActive ? "admin-badge--stock" : "admin-badge--low")">
+                                @(category.IsActive ? "Đang bật" : "Đang tắt")
+                            </span>
+                        </td>
+                        <td class="admin-muted">@category.Description</td>
+                        <td class="admin-actions">
+                            <a class="admin-btn admin-btn--info" asp-controller="AdminCategories" asp-action="Details" asp-route-id="@category.Id">Xem</a>
+                            <a class="admin-btn admin-btn--warning" asp-controller="AdminCategories" asp-action="Edit" asp-route-id="@category.Id">Sửa</a>
+                            <form asp-controller="AdminCategories" asp-action="Delete" asp-route-id="@category.Id" method="post" data-confirm="Xóa danh mục này?">
+                                <button class="admin-btn admin-btn--danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,46 @@
+@model AdminBrandsViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý hãng";
+    ViewData["ActiveNav"] = "Brands";
+}
+
+<section class="admin-page-head admin-page-head--table">
+    <div>
+        <h1>Thương hiệu</h1>
+        <p>Quản lý thương hiệu sản phẩm</p>
+    </div>
+    <a class="admin-btn admin-add-btn" asp-controller="AdminBrands" asp-action="Create">+ Thêm thương hiệu</a>
+</section>
+
+<section class="admin-table-panel">
+    <table class="admin-table admin-table--manage">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên thương hiệu</th>
+                <th>Danh mục</th>
+                <th class="text-right">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>@row.Brand.Id</td>
+                    <td><strong>@row.Brand.Name.ToUpperInvariant()</strong></td>
+                    <td><span class="admin-category-pill">@row.CategoryName.ToUpperInvariant()</span></td>
+                    <td>
+                        <div class="admin-actions">
+                            <a class="admin-btn admin-btn--info" asp-controller="AdminBrands" asp-action="Details" asp-route-id="@row.Brand.Id">Xem</a>
+                            <a class="admin-btn admin-btn--warning" asp-controller="AdminBrands" asp-action="Edit" asp-route-id="@row.Brand.Id">Sửa</a>
+                            <form asp-controller="AdminBrands" asp-action="Delete" asp-route-id="@row.Brand.Id" method="post" data-confirm="Xóa hãng này?">
+                                <button class="admin-btn admin-btn--danger" type="submit">Xóa</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

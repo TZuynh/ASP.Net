@@ -1,0 +1,37 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<section class="auth-page">
+    <div class="auth-panel">
+        <div>
+            <span class="eyebrow">PhoneHub account</span>
+            <h1>Đăng nhập</h1>
+            <p>Đăng nhập để quản lý giỏ hàng và nhận ưu đãi thành viên.</p>
+        </div>
+
+        <form asp-controller="Account" asp-action="Login" method="post" class="form-stack">
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <label>
+                Email
+                <input asp-for="Email" autocomplete="email" />
+                <span asp-validation-for="Email"></span>
+            </label>
+            <label>
+                Mật khẩu
+                <input asp-for="Password" autocomplete="current-password" />
+                <span asp-validation-for="Password"></span>
+            </label>
+            <label class="check-line">
+                <input asp-for="RememberMe" />
+                <span>Ghi nhớ đăng nhập</span>
+            </label>
+            <button class="btn btn--buy" type="submit">Đăng nhập</button>
+        </form>
+
+        <p class="auth-switch">Chưa có tài khoản? <a asp-controller="Account" asp-action="Register">Đăng ký ngay</a></p>
+        <p class="admin-hint">Admin mẫu: admin@phonehub.local / Admin@123</p>
+    </div>
+</section>

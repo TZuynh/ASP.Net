@@ -1,0 +1,33 @@
+@model Category
+
+<input asp-for="Id" type="hidden" />
+<div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+<div class="form-grid">
+    <label>
+        Tên danh mục
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </label>
+    <label>
+        Icon
+        <input asp-for="Icon" placeholder="phone, laptop, monitor..." />
+        <span asp-validation-for="Icon"></span>
+    </label>
+    <label>
+        Thứ tự hiển thị
+        <input asp-for="DisplayOrder" type="number" min="0" />
+        <span asp-validation-for="DisplayOrder"></span>
+    </label>
+</div>
+
+<label>
+    Mô tả
+    <textarea asp-for="Description" rows="4"></textarea>
+    <span asp-validation-for="Description"></span>
+</label>
+
+<label class="check-line">
+    <input asp-for="IsActive" />
+    <span>Đang hoạt động</span>
+</label>

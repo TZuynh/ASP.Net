@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - PhoneHub</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="top-strip">
+        <div class="container top-strip__inner">
+            <span>Sản phẩm chính hãng - Xuất VAT đầy đủ</span>
+            <span>Giao nhanh - Miễn phí cho đơn 300k</span>
+            <span>Thu cũ giá tốt - Lên đời tiết kiệm</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-grid">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="PhoneHub">
+                <span class="brand__mark">P</span>
+                <span class="brand__name">PhoneHub</span>
+            </a>
+
+            <a class="header-chip" asp-controller="Products" asp-action="Index">
+                <span class="header-chip__icon">☰</span>
+                Danh mục
+            </a>
+
+            <form class="search-bar" asp-controller="Products" asp-action="Index" method="get">
+                <input type="search" name="q" value="@Context.Request.Query["q"]" placeholder="Bạn cần tìm gì?" autocomplete="off" />
+                <button type="submit">Tìm</button>
+            </form>
+
+            <a class="header-action" asp-controller="Products" asp-action="Index">
+                <span>Hồ Chí Minh</span>
+                <strong>Xem giá tại</strong>
+            </a>
+
+            <a class="header-action" asp-controller="Cart" asp-action="Index">
+                <span>Giỏ hàng</span>
+                <strong>Đơn của bạn</strong>
+            </a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="account-box">
+                    <span>@User.Identity.Name</span>
+                    <div class="account-box__links">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Admin" asp-action="Index">Quản trị</a>
+                        }
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit">Đăng xuất</button>
+                        </form>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <a class="header-action" asp-controller="Account" asp-action="Login">
+                    <span>Tài khoản</span>
+                    <strong>Đăng nhập</strong>
+                </a>
+            }
+        </div>
+    </header>
+
+    @if (TempData["StatusMessage"] is string message)
+    {
+        <div class="container">
+            <div class="status-message">@message</div>
+        </div>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <section>
+                <h3>Tổng đài hỗ trợ miễn phí</h3>
+                <p>Mua hàng - bảo hành 1800.2097 (7h30 - 22h00)</p>
+                <p>Khiếu nại 1800.2063 (8h00 - 21h30)</p>
+            </section>
+            <section>
+                <h3>Chính sách mua hàng</h3>
+                <a href="#">Chính sách giao hàng</a>
+                <a href="#">Chính sách đổi trả</a>
+                <a href="#">Tra cứu bảo hành</a>
+            </section>
+            <section>
+                <h3>Đăng ký nhận tin khuyến mãi</h3>
+                <form class="newsletter">
+                    <input type="email" placeholder="Email của bạn" />
+                    <button type="submit">Đăng ký</button>
+                </form>
+                <p>Nhận voucher và ưu đãi công nghệ mới mỗi tuần.</p>
+            </section>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

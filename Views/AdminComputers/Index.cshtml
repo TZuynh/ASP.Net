@@ -1,0 +1,110 @@
+@model AdminComputersViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý máy tính";
+    ViewData["ActiveNav"] = "Computers";
+}
+
+<section class="admin-page-head">
+    <div>
+        <span class="admin-kicker">Laptop / PC</span>
+        <h1>Quản lý máy tính</h1>
+        <p>Quản lý riêng nhóm laptop, PC và màn hình trong kho sản phẩm.</p>
+    </div>
+    <a class="admin-btn" asp-controller="AdminComputers" asp-action="Create">Thêm máy tính</a>
+</section>
+
+<section class="admin-stats-grid">
+    <article class="admin-stat-card">
+        <span>Tổng máy tính</span>
+        <strong>@Model.TotalComputers</strong>
+        <small>Laptop, PC và màn hình</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Laptop</span>
+        <strong>@Model.LaptopCount</strong>
+        <small>Máy tính xách tay</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>PC / Màn hình</span>
+        <strong>@Model.PcCount</strong>
+        <small>Desktop và thiết bị hiển thị</small>
+    </article>
+    <article class="admin-stat-card">
+        <span>Tồn kho</span>
+        <strong>@Model.TotalStock</strong>
+        <small>Số lượng còn bán</small>
+    </article>
+</section>
+
+<form class="admin-toolbar" asp-controller="AdminComputers" asp-action="Index" method="get">
+    <input type="search" name="q" value="@Model.Query" placeholder="Tìm tên máy tính hoặc thương hiệu" />
+    <select name="type">
+        <option value="">Tất cả loại</option>
+        <option value="laptop" selected="@(Model.Type == "laptop")">Laptop</option>
+        <option value="pc" selected="@(Model.Type == "pc")">PC / Màn hình</option>
+    </select>
+    <button class="admin-btn admin-btn--dark" type="submit">Lọc</button>
+    <a class="admin-btn admin-btn--ghost" asp-controller="AdminComputers" asp-action="Index">Xóa lọc</a>
+</form>
+
+<section class="admin-card">
+    <div class="admin-card__head">
+        <h2>Danh sách máy tính</h2>
+        <span class="admin-muted">@Model.Computers.Count sản phẩm</span>
+    </div>
+    <div class="admin-table-wrap admin-table-wrap--flat">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá bán</th>
+                    <th>Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model.Computers)
+                {
+                    <tr>
+                        <td>
+                            <div class="admin-product-cell">
+                                <img src="@(string.IsNullOrWhiteSpace(product.ImageUrl) ? "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=200&q=80" : product.ImageUrl)" alt="@product.Name" />
+                                <div>
+                                    <strong>@product.Name</strong>
+                                    <span>@product.Brand</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@product.Category</td>
+                        <td><strong>@product.Price.ToString("N0")đ</strong></td>
+                        <td><span class="admin-badge @(product.Stock <= 10 ? "admin-badge--low" : "admin-badge--stock")">@product.Stock</span></td>
+                        <td>
+                            @if (product.IsFeatured)
+                            {
+                                <span class="admin-badge">Nổi bật</span>
+                            }
+                            @if (product.IsHotDeal)
+                            {
+                                <span class="admin-badge admin-badge--hot">Deal</span>
+                            }
+                        </td>
+                        <td class="admin-actions">
+                            <a class="admin-btn admin-btn--info" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">Xem</a>
+                            <a class="admin-btn admin-btn--warning" asp-controller="AdminComputers" asp-action="Edit" asp-route-id="@product.Id">Sửa</a>
+                            <form asp-controller="AdminComputers" asp-action="Delete" asp-route-id="@product.Id" method="post" data-confirm="Xóa máy tính này?">
+                                <button class="admin-btn admin-btn--danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (Model.Computers.Count == 0)
+        {
+            <div class="admin-empty">Chưa có sản phẩm máy tính phù hợp.</div>
+        }
+    </div>
+</section>

@@ -1,0 +1,32 @@
+@model Product
+@{
+    var imageUrl = string.IsNullOrWhiteSpace(Model.ImageUrl)
+        ? "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80"
+        : Model.ImageUrl;
+}
+
+<article class="product-card">
+    @if (Model.DiscountPercent > 0)
+    {
+        <span class="product-card__badge">Giảm @Model.DiscountPercent%</span>
+    }
+    <a class="product-card__media" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">
+        <img src="@imageUrl" alt="@Model.Name" loading="lazy" />
+    </a>
+    <div class="product-card__body">
+        <a class="product-card__title" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        <div class="product-card__price">@Model.Price.ToString("N0")đ</div>
+        @if (Model.OldPrice is not null)
+        {
+            <div class="product-card__old-price">@Model.OldPrice.Value.ToString("N0")đ</div>
+        }
+        <div class="product-card__meta">
+            <span>@Model.Brand</span>
+            <span>Còn @Model.Stock</span>
+        </div>
+        <form asp-controller="Cart" asp-action="Add" method="post">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <button type="submit" class="btn btn--cart" @(Model.Stock <= 0 ? "disabled" : null)>Thêm vào giỏ</button>
+        </form>
+    </div>
+</article>

@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "fullName": "Qu\u1EA3n tr\u1ECB vi\u00EAn",
+    "email": "admin@phonehub.local",
+    "passwordHash": "v1:100000:boqqjnCtqmw2l\u002BH4Ho9LXA==:WG0TaZ4gbMg4ClTEVtvizhVbEJmS5oExP1FPvtwOHb0=",
+    "role": "Admin",
+    "createdAt": "2026-05-24T14:44:07.143803Z"
+  },
+  {
+    "id": 2,
+    "fullName": "Kh\u00E1ch h\u00E0ng m\u1EABu",
+    "email": "khachhang@phonehub.local",
+    "passwordHash": "v1:100000:ex0i4iqrWH7j77aGHTJGtA==:Mbtaojq1fixKcXaRavI24fEx8mnFR4GWr4xQCKK9/Yw=",
+    "role": "Customer",
+    "createdAt": "2026-05-24T16:22:36.3757888Z"
+  }
+]

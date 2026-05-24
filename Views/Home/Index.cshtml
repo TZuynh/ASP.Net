@@ -1,0 +1,114 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Siêu thị công nghệ";
+    var promoTabs = new[] { "iPhone 16 Pro Max", "Galaxy S25 Ultra", "Xiaomi 15T Pro", "MacBook Air M3", "Tai nghe Sony" };
+}
+
+<section class="container home-grid">
+    <aside class="category-menu">
+        @foreach (var category in Model.Categories)
+        {
+            <a asp-controller="Products" asp-action="Index" asp-route-category="@category">
+                <span>@category</span>
+                <strong>›</strong>
+            </a>
+        }
+    </aside>
+
+    <section class="hero-board">
+        <div class="hero-board__copy">
+            <span class="eyebrow">Deal công nghệ hôm nay</span>
+            <h1>Máy mới, giá tốt, giao nhanh toàn quốc</h1>
+            <p>Chọn điện thoại, laptop, tablet và phụ kiện từ các thương hiệu nổi bật với ưu đãi cập nhật liên tục.</p>
+            <div class="hero-board__actions">
+                <a class="btn btn--light" asp-controller="Products" asp-action="Index">Mua ngay</a>
+                <a class="btn btn--ghost" asp-controller="Products" asp-action="Index" asp-route-sort="price-asc">Xem giá tốt</a>
+            </div>
+        </div>
+        <div class="hero-board__visual">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80" alt="Điện thoại thông minh" />
+        </div>
+        <div class="hero-tabs">
+            @foreach (var tab in promoTabs)
+            {
+                <span>@tab</span>
+            }
+        </div>
+    </section>
+
+    <aside class="member-panel">
+        <h2>Smember PhoneHub</h2>
+        <p>Đăng nhập để lưu giỏ hàng, xem ưu đãi thành viên và quản lý đơn nhanh hơn.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn" asp-controller="Cart" asp-action="Index">Xem giỏ hàng</a>
+        }
+        else
+        {
+            <a class="btn" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+            <a class="btn btn--outline" asp-controller="Account" asp-action="Register">Đăng ký</a>
+        }
+    </aside>
+</section>
+
+<section class="container promo-strip">
+    <a asp-controller="Products" asp-action="Index" asp-route-sort="price-desc">Deal sốc đến 50%</a>
+    <a asp-controller="Products" asp-action="Index" asp-route-category="Laptop">Ưu đãi laptop</a>
+    <a asp-controller="Products" asp-action="Index" asp-route-category="Điện thoại">Thu cũ đổi mới</a>
+    <a asp-controller="Products" asp-action="Index" asp-route-brand="Apple">Apple chính hãng</a>
+</section>
+
+<section class="container product-section">
+    <div class="section-heading">
+        <h2>Điện thoại nổi bật</h2>
+        <div class="tag-list">
+            @foreach (var brand in Model.Brands.Take(8))
+            {
+                <a asp-controller="Products" asp-action="Index" asp-route-brand="@brand">@brand</a>
+            }
+        </div>
+    </div>
+    <div class="product-grid">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+</section>
+
+<section class="container product-section">
+    <div class="section-heading">
+        <h2>Deal hot</h2>
+        <a asp-controller="Products" asp-action="Index" asp-route-sort="price-asc">Xem tất cả</a>
+    </div>
+    <div class="product-grid product-grid--compact">
+        @foreach (var product in Model.HotDeals)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+</section>
+
+<section class="container product-section">
+    <div class="section-heading">
+        <h2>Laptop</h2>
+        <div class="tag-list">
+            <a asp-controller="Products" asp-action="Index" asp-route-category="Laptop" asp-route-brand="Apple">MacBook</a>
+            <a asp-controller="Products" asp-action="Index" asp-route-category="Laptop" asp-route-brand="ASUS">ASUS</a>
+            <a asp-controller="Products" asp-action="Index" asp-route-category="Laptop">Xem tất cả</a>
+        </div>
+    </div>
+    <div class="category-banner">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=80" alt="Laptop làm việc" />
+        <div>
+            <span>Back to work</span>
+            <h3>Laptop mỏng nhẹ, hiệu năng ổn định</h3>
+        </div>
+    </div>
+    <div class="product-grid product-grid--compact">
+        @foreach (var product in Model.LaptopProducts)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+</section>
